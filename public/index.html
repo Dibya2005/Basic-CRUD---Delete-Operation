@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete User</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+    </style>
+
+    <script>
+        function confirmDelete(id) {
+            if (confirm("Are you sure you want to delete this user?")) {
+                window.location.href = "/delete?id=" + id;
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>User List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Username</th><th>Email</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+
+    <script>
+        // Fetch users and show in table
+        fetch("/users")
+            .then(response => response.json())
+            .then(data => {
+                let rows = "";
+                data.forEach(user => {
+                    rows += `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td>${user.username}</td>
+                            <td>${user.email}</td>
+                            <td><button onclick="confirmDelete(${user.id})">Delete</button></td>
+                        </tr>
+                    `;
+                });
+                document.getElementById("data").innerHTML = rows;
+            });
+    </script>
+
+</body>
+</html>
